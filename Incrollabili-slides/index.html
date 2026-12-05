@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incrollabili</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5.3.0/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sauce-one@5.3.0/900.css">
+<style>
+/* VOICE: sermon slides, cinematic, few words
+   IDEA: the retreat poster, a storm passing to golden light
+   PICTURE: retreat photo + animated building diagrams per method
+   COLOUR/TYPE: night navy, sunset orange, white; "Open Sauce One" 900 + 300 caps
+   LAYOUT: one idea per full screen, click to advance */
+:root{--navy:#0b1322;--deep:#141f36;--sun:#f0a04b;--ink:#f4f5f8;--mut:rgba(244,245,248,.7)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--navy);color:var(--ink);font-family:"Open Sauce One",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;opacity:0;pointer-events:none;transition:opacity .7s;
+ background:radial-gradient(ellipse at 80% 20%,rgba(240,160,75,.28),transparent 55%),linear-gradient(160deg,var(--deep),var(--navy) 70%)}
+.s.on{opacity:1;pointer-events:auto}
+.cover{background:#000 url(ritiro.jpg) center/cover;padding:0}
+.oo{display:inline-block;width:.78em;height:.78em;border-radius:50%;background:currentColor;vertical-align:-.02em;margin:0 .01em}
+.tag{position:absolute;top:6vh;left:8vw;font-weight:300;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(12px,1.3vw,18px);color:var(--mut)}
+.br{position:absolute;bottom:6vh;right:8vw;font-weight:300;font-size:clamp(12px,1.2vw,16px);letter-spacing:.06em;color:var(--mut)}
+h1{font-weight:900;font-size:clamp(56px,12vw,200px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-weight:900;font-size:clamp(40px,7.5vw,120px);line-height:.95;text-transform:uppercase}
+.big{font-weight:800;font-size:clamp(28px,4.4vw,68px);line-height:1.12;max-width:20ch;text-wrap:balance}
+.sub{font-weight:300;font-size:clamp(16px,2vw,28px);margin-top:2.5vh;color:var(--mut);max-width:40ch}
+.ref{font-weight:300;text-transform:uppercase;letter-spacing:.1em;color:var(--sun);margin-top:3vh;font-size:clamp(13px,1.4vw,20px)}
+.sun{color:var(--sun)}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:4vw;align-items:center}
+.split svg{width:100%;max-height:70vh}
+@media(max-width:700px){.split{grid-template-columns:1fr}.split svg{max-height:40vh}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:5vh}
+.three div{border-top:3px solid var(--sun);padding-top:2vh}
+.three b{display:block;font-weight:900;font-size:clamp(22px,3vw,44px)}
+.three span{font-weight:300;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-size:clamp(12px,1.3vw,18px)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+@keyframes sway{0%,100%{transform:skewX(0)}30%{transform:skewX(-2deg)}70%{transform:skewX(1.5deg)}}
+@keyframes squash{0%,100%{transform:scaleX(1)}30%{transform:scaleX(.7)}70%{transform:scaleX(1.25)}}
+.on .shk{animation:shake 1.6s ease-in-out infinite}
+.on .sw{animation:sway 1.6s ease-in-out infinite;transform-origin:200px 230px}
+.on .sq{animation:squash 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.lbl{font:300 13px "Open Sauce One",sans-serif;fill:var(--mut);letter-spacing:.05em}
+#nav{position:fixed;bottom:3vh;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+#nav{gap:2px!important}#nav i{width:22px;height:22px;cursor:pointer;display:grid;place-items:center}#nav i::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:transform .2s}#nav i:hover::after{transform:scale(1.5);background:rgba(255,255,255,.7)}
+#nav i.on::after{background:var(--sun);transform:scale(1.3)}
+.sub,.tag,.ref,.br,.three span,.lbl{font-family:Montserrat,"Gotham",sans-serif!important;text-transform:uppercase;letter-spacing:.06em}
+.sub{font-weight:400;line-height:1.45}
+.s .sub{text-transform:none;letter-spacing:.01em;font-weight:300}
+.ttl .sub{text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+.sub+.big{margin-top:4vh}
+.split h2{white-space:nowrap;font-size:clamp(34px,5.6vw,96px)}
+.fin{isolation:isolate;background:radial-gradient(ellipse at 50% 120%,rgba(240,160,75,0),transparent 60%),linear-gradient(160deg,var(--deep),var(--navy) 70%);transition:opacity .7s,background 0s}
+.fin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(240,160,75,.55),transparent 60%);opacity:0;z-index:-1;transition:opacity 2.5s 1.8s}
+.fin.on::after{opacity:1}
+.fin .big{max-width:22ch}.fin .l1{color:var(--mut)}
+.fin .l2{opacity:0;transform:translateY(24px);transition:opacity 1.2s 1.8s,transform 1.2s 1.8s;font-size:clamp(32px,5.2vw,82px);margin-top:2vh}
+.fin.on .l2{opacity:1;transform:none}
+.fin .l3{opacity:0;transition:opacity 1s 3.4s}.fin.on .l3{opacity:1}
+.fin.on .l1{animation:shake .5s ease-in-out 3 .4s}
+.ttl{isolation:isolate;overflow:hidden}.ttlbg{position:absolute;inset:-40px;background:url(ttlbg.jpg) center/cover;filter:brightness(.62) saturate(1.15);z-index:-1}
+.ttl::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,19,34,.75),rgba(11,19,34,.15));z-index:-1}
+.ttl h1{text-shadow:0 6px 40px rgba(0,0,0,.45)}
+@keyframes ring{from{r:40;opacity:.7;stroke-width:3}to{r:520;opacity:0;stroke-width:1}}
+.ttl.on .rings circle{animation:ring 4.5s ease-out infinite}.ttl.on .rings circle:nth-child(2){animation-delay:1.5s}.ttl.on .rings circle:nth-child(3){animation-delay:3s}
+.s[data-bg="1"]{background:radial-gradient(ellipse at 15% 90%,rgba(240,160,75,.45),transparent 55%),linear-gradient(200deg,#0b1322,#2a1a24 80%)}
+.s[data-bg="2"]{background:radial-gradient(ellipse at 50% 115%,rgba(246,184,98,.5),transparent 60%),linear-gradient(180deg,#0a1a2e,#13304a)}
+.s[data-bg="3"]{background:radial-gradient(ellipse at 10% 10%,rgba(232,135,58,.35),transparent 50%),radial-gradient(ellipse at 95% 95%,rgba(60,90,150,.35),transparent 55%),#0a0f1a}
+.mag{justify-self:center;max-height:72vh;max-width:100%;border-radius:4px;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(2.5deg)}
+.hl{color:#0b1322;background:linear-gradient(transparent 12%,var(--sun) 12%,var(--sun) 92%,transparent 92%) no-repeat 0 0/0% 100%;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s ease .5s,color .3s .5s}
+.s:not(.on) .hl{color:inherit}.on .hl{background-size:100% 100%}.on .hl+.hl,.on p .hl:nth-of-type(2){transition-delay:1.3s}
+</style>
+</head>
+<body>
+
+<section class="s cover on" aria-label="Ritiro Il timore di Dio, Sabaoth Bologna"></section>
+
+<section class="s ttl">
+ <div class="ttlbg"></div>
+ <h1>Incrollabili</h1>
+ <p class="sub">Temere il Signore quando tutto trema</p>
+</section>
+
+<section class="s">
+ <p class="big">Anche se Dio non facesse niente, <span class="sun">continueresti a fidarti di Lui?</span></p>
+</section>
+
+<section class="s">
+ <p class="sub">Temere Dio non è avere paura di Lui.</p>
+ <p class="big">È fidarsi di Lui <span class="sun">soprattutto quando tutto trema.</span></p>
+</section>
+
+<section class="s">
+ <p class="big">Chi teme il Signore non è qualcuno che non attraversa le tempeste, <span class="sun">ma qualcuno che sa su Chi ha costruito la propria vita.</span></p>
+</section>
+
+<section class="s">
+ <p class="big" style="font-size:clamp(22px,3vw,44px);max-width:32ch">«Chi ascolta queste mie parole e le mette in pratica sarà simile a un uomo intelligente che ha costruito la sua casa <span class="hl">sulla roccia</span>. È venuta la pioggia, i fiumi sono straripati, i venti hanno soffiato con violenza contro quella casa, ma essa <span class="hl">non è crollata</span>, perché le sue fondamenta erano sulla roccia.»</p>
+ <p class="ref">Matteo 7:24-25</p>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+   <p class="big">Quando tutto trema, <span class="sun">cosa ti tiene in piedi?</span></p>
+  </div>
+  <svg viewBox="0 0 400 320" aria-label="Casa che trema">
+   <g class="shk">
+    <rect x="0" y="250" width="400" height="70" fill="#2a2018"/>
+    <rect x="248" y="92" width="22" height="50" fill="#1c2840" stroke="#3b4f78" stroke-width="3"/>
+    <rect x="110" y="150" width="180" height="100" fill="#24324f" stroke="#3b4f78" stroke-width="3"/>
+    <polygon points="92,155 200,70 308,155" fill="#1c2840" stroke="#f4f5f8" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="182" y="190" width="36" height="60" rx="3" fill="#0b1322" stroke="#3b4f78" stroke-width="3"/>
+    <circle cx="210" cy="222" r="3" fill="#f0a04b"/>
+    <g fill="#f0a04b"><rect x="130" y="172" width="34" height="30" rx="2"/><rect x="236" y="172" width="34" height="30" rx="2"/></g>
+    <g stroke="#24324f" stroke-width="3"><line x1="147" y1="172" x2="147" y2="202"/><line x1="130" y1="187" x2="164" y2="187"/><line x1="253" y1="172" x2="253" y2="202"/><line x1="236" y1="187" x2="270" y2="187"/></g>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+   <p class="ref" style="margin:0 0 1vh;display:flex;align-items:center;gap:.7em"><svg viewBox="0 0 30 20" style="width:1.8em;height:1.2em;opacity:.85;flex:none" aria-label="Bandiera del Giappone"><rect width="30" height="20" rx="2" fill="#f4f5f8"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>Il Paese dei terremoti</p>
+   <h2>Giappone</h2>
+   <p class="sub">Qui la terra può tremare in qualsiasi momento. Il Giappone non può impedire i terremoti, ma ha imparato a costruire edifici che restano in piedi.</p>
+  </div>
+  <svg viewBox="0 0 400 320" aria-label="Sole sul Giappone">
+   <circle cx="200" cy="150" r="95" fill="#f0a04b"/>
+   <g class="shk"><path d="M0 260 L70 200 L120 230 L200 140 L280 230 L330 205 L400 250 V320 H0Z" fill="#1c2840"/><path d="M175 168 L200 140 L225 168 L212 162 L200 170 L188 162Z" fill="#f4f5f8"/></g>
+  </svg>
+ </div>
+</section>
+
+<section class="s">
+ <h2>3 metodi</h2>
+ <p class="sub">Non per evitare la scossa, ma per restare in piedi.</p>
+ <div class="three">
+  <div><b>Taishin</b><span>Resistere</span></div>
+  <div><b>Seishin</b><span>Assorbire</span></div>
+  <div><b>Menshin</b><span>Isolare</span></div>
+ </div>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+   <p class="ref" style="margin:0 0 1vh">Primo metodo</p>
+   <h2>Taishin</h2>
+   <p class="sub">Struttura robusta, fondamenta profonde. L'edificio <b>resiste</b> alla scossa.</p>
+  </div>
+  <svg viewBox="0 0 400 320" aria-label="Taishin: struttura rinforzata con fondamenta profonde">
+   <g class="shk">
+    <rect x="0" y="230" width="400" height="40" fill="#3a2b1f"/><rect x="0" y="270" width="400" height="50" fill="#4a3d33"/>
+    <text x="12" y="305" class="lbl">terreno stabile</text>
+    <g stroke="#f0a04b" stroke-width="6"><line x1="165" y1="230" x2="165" y2="300"/><line x1="200" y1="230" x2="200" y2="300"/><line x1="235" y1="230" x2="235" y2="300"/></g>
+    <use href="#pg" x="0" y="2" width="400" height="320"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="s">
+ <p class="tag">Taishin</p>
+ <p class="sub">Non tutto quello che ti sostiene è visibile.</p>
+ <p class="big">Smetti di confrontarti. <span class="sun">Riprendi coraggio, io sono con voi.</span></p>
+ <p class="ref">Aggeo 2:3-5</p>
+</section>
+
+<section class="s">
+ <p class="tag">Taishin</p>
+ <p class="sub">Credere che il tuo valore dipenda da uno standard imposto dagli altri.</p>
+ <p class="big" style="margin-top:4vh">Dio non ti ha chiesto di essere perfetto. <span class="sun">Ti ha chiesto di essere fedele.</span></p>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+   <p class="ref" style="margin:0 0 1vh">Secondo metodo</p>
+   <h2>Seishin</h2>
+   <p class="sub">Ammortizzatori dentro la struttura <b>assorbono</b> l'energia del sisma.</p>
+  </div>
+  <svg viewBox="0 0 400 320" aria-label="Seishin: ammortizzatori che assorbono la scossa">
+   <g class="shk"><rect x="0" y="230" width="400" height="90" fill="#3a2b1f"/></g>
+   <g class="sw"><use href="#pg" x="0" y="2" width="400" height="320"/><g><line x1="144" y1="224" x2="256" y2="140" stroke="#f0a04b" stroke-width="4" opacity=".9"/><rect x="186.0" y="176.0" width="28" height="12" rx="3" fill="#f0a04b" transform="rotate(-37 200.0 182.0)"/><line x1="144" y1="138" x2="256" y2="54" stroke="#f0a04b" stroke-width="4" opacity=".9"/><rect x="186.0" y="90.0" width="28" height="12" rx="3" fill="#f0a04b" transform="rotate(-37 200.0 96.0)"/></g></g>
+   <text x="268" y="140" class="lbl">ammortizzatori</text>
+  </svg>
+ </div>
+</section>
+
+<section class="s">
+ <p class="tag">Seishin</p>
+ <p class="big">Non devi essere rigido <span class="sun">per essere forte.</span></p>
+ <p class="sub">Trasforma la pressione in carburante per crescere.</p>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+   <p class="ref" style="margin:0 0 1vh">Terzo metodo</p>
+   <h2>Menshin</h2>
+   <p class="sub">L'edificio è <b>staccato</b> dal terreno. La terra balla, l'edificio resta fermo.</p>
+  </div>
+  <svg viewBox="0 0 400 320" aria-label="Menshin: isolatori alla base, l'edificio resta fermo">
+   <g class="shk" style="animation-duration:1.1s"><rect x="0" y="246" width="400" height="74" fill="#3a2b1f"/><rect x="120" y="240" width="160" height="8" fill="#4a3d33"/></g>
+   <g fill="#f0a04b"><rect class="sq" x="140" y="228" width="26" height="14" rx="6"/><rect class="sq" x="187" y="228" width="26" height="14" rx="6"/><rect class="sq" x="234" y="228" width="26" height="14" rx="6"/></g>
+   <use href="#pg" x="0" y="0" width="400" height="320"/>
+   <text x="282" y="238" class="lbl">isolatori</text>
+  </svg>
+ </div>
+</section>
+
+<section class="s">
+ <p class="tag">Menshin</p>
+ <p class="big">La tempesta c'è, ma <span class="sun">non deve governare il tuo interno.</span></p>
+ <p class="sub">Un tempo segreto con Dio, senza distrazioni.</p>
+</section>
+
+<section class="s">
+ <div class="split">
+  <div>
+ <p class="ref" style="margin:0 0 1vh">Il terremoto di Noto · 1° gennaio 2024</p>
+ <p class="ref" style="margin:0">Magnitudo</p>
+ <h1 class="sun">7.6</h1>
+ <p class="big" style="margin-top:2vh">Gli edifici moderni sono rimasti in piedi.</p>
+ <p class="sub">Non è la scossa che decide chi resta in piedi. È come è stato costruito.</p>
+</div>
+  <img class="mag" src="noto.jpg" alt="Copertina di Newsweek Giappone sul terremoto di Noto, gennaio 2024">
+ </div>
+</section>
+
+<section class="s fin">
+ <p class="big l1">Non possiamo impedire alla terra di tremare,</p>
+ <p class="big l2 sun">ma possiamo scegliere su quale fondamento costruire.</p>
+ <p class="br l3">INCROLLABILI</p>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pg" viewBox="0 0 400 320"><rect x="136" y="42" width="128" height="8" fill="#3b4f78"/><rect x="140" y="50" width="120" height="178" fill="#24324f" stroke="#3b4f78" stroke-width="2"/><line x1="140" y1="55" x2="260" y2="55" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="60" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="177" y="60" width="19" height="15" rx="1" fill="#f0a04b"/><rect x="204" y="60" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="231" y="60" width="19" height="15" rx="1" fill="#3b4f78"/><line x1="140" y1="81" x2="260" y2="81" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="86" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="177" y="86" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="204" y="86" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="231" y="86" width="19" height="15" rx="1" fill="#f0a04b"/><line x1="140" y1="107" x2="260" y2="107" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="112" width="19" height="15" rx="1" fill="#f0a04b"/><rect x="177" y="112" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="204" y="112" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="231" y="112" width="19" height="15" rx="1" fill="#3b4f78"/><line x1="140" y1="133" x2="260" y2="133" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="138" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="177" y="138" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="204" y="138" width="19" height="15" rx="1" fill="#f0a04b"/><rect x="231" y="138" width="19" height="15" rx="1" fill="#3b4f78"/><line x1="140" y1="159" x2="260" y2="159" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="164" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="177" y="164" width="19" height="15" rx="1" fill="#f0a04b"/><rect x="204" y="164" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="231" y="164" width="19" height="15" rx="1" fill="#3b4f78"/><line x1="140" y1="185" x2="260" y2="185" stroke="#2e3e60" stroke-width="2"/><rect x="150" y="190" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="177" y="190" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="204" y="190" width="19" height="15" rx="1" fill="#3b4f78"/><rect x="231" y="190" width="19" height="15" rx="1" fill="#f0a04b"/><rect x="186" y="202" width="28" height="26" fill="#0b1322" stroke="#3b4f78" stroke-width="2"/><rect x="130" y="226" width="140" height="4" fill="#3b4f78"/></symbol></svg>
+<div id="nav"></div>
+
+<script>
+{
+document.querySelectorAll('h1,h2').forEach(h=>{h.innerHTML=h.innerHTML.replace(/[Oo](?![^<]*>)/g,'<span class="oo" aria-hidden="true"></span>');});
+const S=[...document.querySelectorAll('.s')],nav=document.getElementById('nav');
+nav.innerHTML=S.map(()=>'<i></i>').join('');
+const D=[...nav.children];let v=0;S.forEach(x=>{if(!x.matches('.cover,.ttl,.fin'))x.dataset.bg=v++%4});let i=0;
+const go=n=>{i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));D.forEach((d,k)=>d.classList.toggle('on',k===i))};
+D.forEach((d,k)=>{d.title='Slide '+(k+1);d.addEventListener('click',e=>{e.stopPropagation();go(k)})});
+document.addEventListener('click',e=>go(e.clientX<innerWidth*.25?i-1:i+1));
+document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+go(0);
+}
+</script>
+</body>
+</html>
